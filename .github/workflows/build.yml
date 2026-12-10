@@ -8,21 +8,13 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}-${{ matrix.config.os-version }}
+    name: "${{ matrix.build_type }} build (${{ matrix.arch }}) version: ${{ matrix.version }}"
+    runs-on: ubuntu-${{ matrix.arch == 'arm64' && '26.04-arm' || '26.04'}}
 
     strategy:
       fail-fast: false
       matrix:
-        config:
-          - name: Linux (Arm64)
-            os: ubuntu
-            os-version: 26.04-arm
-
-          - name: Linux (x86-64)
-            os: ubuntu
-            os-version: 26.04
-
+        arch: [arm64, x86-64]
         version: [22, 23, 24]
         build_type: [Debug, Release]
 
