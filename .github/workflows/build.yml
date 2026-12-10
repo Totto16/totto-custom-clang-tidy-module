@@ -75,12 +75,21 @@ jobs:
       contents: write
 
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: "0"
+
       - name: Download all build artifacts
         uses: actions/download-artifact@v8
         with:
           pattern: TottoTidyModule-clang-tidy-*
           path: dist/
           merge-multiple: true
+
+      - name: Add download script
+        run: |
+          cp scripts/download-plugin.sh dist/
+          chmod +x dist/download-plugin.sh
 
       - name: Delete previous nightly release
         env:
@@ -97,5 +106,5 @@ jobs:
           name: Nightly
           prerelease: true
           make_latest: false
-          files: dist/*.so
+          files: dist/
           fail_on_unmatched_files: true
