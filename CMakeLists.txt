@@ -2,7 +2,17 @@ cmake_minimum_required(VERSION 3.20)
 project(TottoTidyModuleStandalone LANGUAGES CXX C)
 
 find_package("LLVM" REQUIRED CONFIG)
-find_package("Clang" REQUIRED)
+find_package("Clang" REQUIRED CONFIG)
+
+if(LLVM_VERSION_MAJOR LESS 22)
+    message(FATAL_ERROR "only llvm >= 22 supported")
+elseif(LLVM_VERSION_MAJOR GREATER_EQUAL 24)
+    # #TODO: note, 24 errors because os some MLIR things
+    # set(LLVM_OMIT_EXPORTS_FROM_CONFIG ON)
+    message(FATAL_ERROR "only llvm < 24 supported")
+endif()
+
+set(PLUGIN_NAME "TottoTidyModule-llvm${LLVM_VERSION_MAJOR}")
 
 add_library(TottoTidyModule MODULE
     "src/TottoTidyModule.cpp"
@@ -24,9 +34,12 @@ target_include_directories(TottoTidyModule PRIVATE
 
 target_compile_features(TottoTidyModule PRIVATE cxx_std_17)
 
-target_link_libraries(TottoTidyModule PRIVATE
-    "clangTidy"
-    "clangTidyUtils"
+# target_link_libraries(TottoTidyModule PRIVATE
+# "clangTidy"
+# "clangTidyUtils"
+# )
+target_compile_definitions(TottoTidyModule PRIVATE
+    LLVM_VERSION_MAJOR=${LLVM_VERSION_MAJOR}
 )
 
 enable_testing()
