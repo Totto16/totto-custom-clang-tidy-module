@@ -1,4 +1,4 @@
-// RUN: %check_clang_tidy %s totto-use-fixed-width-types-var %t -load %llvmshlibdir/TottoTidyModuleDynamic%pluginext
+// RUN: %check_clang_tidy %s totto-use-fixed-width-types-var %t -load %llvmshlibdir/TottoTidyModule%pluginext
 
 #include <stdint.h>
 #include <stdbool.h>
