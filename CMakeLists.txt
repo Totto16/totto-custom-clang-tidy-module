@@ -1,15 +1,15 @@
 cmake_minimum_required(VERSION 3.20)
-project(TottoTidyModuleStandalone LANGUAGES CXX)
+project(TottoTidyModuleStandalone LANGUAGES CXX C)
 
-find_package(LLVM REQUIRED CONFIG)
-find_package(Clang REQUIRED CONFIG)
+find_package("LLVM" REQUIRED CONFIG)
+find_package("Clang" REQUIRED CONFIG)
 
 add_library(TottoTidyModule MODULE
-    src/TottoTidyModule.cpp
+    "src/TottoTidyModule.cpp"
 
-    src/FunctionPassingTypeCheck.cpp
-    src/UseFixedWidthTypesVarCheck.cpp
-    src/ConstCorrectnessCheckC.cpp
+    "src/FunctionPassingTypeCheck.cpp"
+    "src/UseFixedWidthTypesVarCheck.cpp"
+    "src/ConstCorrectnessCheckC.cpp"
 )
 
 target_include_directories(TottoTidyModule PRIVATE
@@ -20,6 +20,10 @@ target_include_directories(TottoTidyModule PRIVATE
 target_compile_features(TottoTidyModule PRIVATE cxx_std_17)
 
 target_link_libraries(TottoTidyModule PRIVATE
-    clangTidy
-    clangTidyUtils
+    "clangTidy"
+    "clangTidyUtils"
 )
+
+enable_testing()
+
+add_subdirectory("test")
