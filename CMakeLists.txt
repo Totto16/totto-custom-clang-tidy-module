@@ -4,7 +4,7 @@ project(TottoTidyModuleStandalone LANGUAGES CXX)
 find_package(LLVM REQUIRED CONFIG)
 find_package(Clang REQUIRED CONFIG)
 
-add_library(TottoTidyModuleStandalone MODULE
+add_library(TottoTidyModule MODULE
     src/TottoTidyModule.cpp
 
     src/FunctionPassingTypeCheck.cpp
@@ -12,14 +12,14 @@ add_library(TottoTidyModuleStandalone MODULE
     src/ConstCorrectnessCheckC.cpp
 )
 
-target_include_directories(TottoTidyModuleStandalone PRIVATE
+target_include_directories(TottoTidyModule PRIVATE
     ${LLVM_INCLUDE_DIRS}
     ${CLANG_INCLUDE_DIRS}
 )
 
-target_compile_features(TottoTidyModuleStandalone PRIVATE cxx_std_17)
+target_compile_features(TottoTidyModule PRIVATE cxx_std_17)
 
-target_link_libraries(TottoTidyModuleStandalone PRIVATE
+target_link_libraries(TottoTidyModule PRIVATE
     clangTidy
     clangTidyUtils
 )
