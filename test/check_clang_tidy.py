@@ -107,6 +107,7 @@ class CheckRunner:
         self.messages = MessagePrefix("CHECK-MESSAGES")
         self.notes = MessagePrefix("CHECK-NOTES")
         self.match_partial_fixes = args.match_partial_fixes
+        self.clang_tidy_bin = args.bin_path or "clang-tidy"
 
         file_name_with_extension = self.assume_file_name or self.input_file_name
         _, extension = os.path.splitext(file_name_with_extension)
@@ -208,7 +209,7 @@ class CheckRunner:
     def run_clang_tidy(self) -> str:
         args = (
             [
-                "clang-tidy",
+                self.clang_tidy_bin,
                 "--experimental-custom-checks",
                 self.temp_file_name,
             ]
@@ -357,6 +358,7 @@ def parse_arguments() -> Tuple[argparse.Namespace, List[str]]:
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
+    parser.add_argument("-bin-path")
     parser.add_argument("-expect-clang-tidy-error", action="store_true")
     parser.add_argument("-resource-dir")
     parser.add_argument("-assume-filename")

@@ -1,5 +1,5 @@
 // REQUIRES: plugins
-// RUN: clang-tidy -checks='-*,totto*' --list-checks -load %llvmshlibdir/TottoTidyModule%pluginext | FileCheck --check-prefix=CHECK-LIST %s
+// RUN: %clang-tidy -checks='-*,totto*' --list-checks -load %llvmshlibdir/TottoTidyModule%pluginext | FileCheck --check-prefix=CHECK-LIST %s
 // CHECK-LIST: Enabled checks:
 // CHECK-LIST-NEXT:    totto-const-correctness-c
 // CHECK-LIST-NEXT:    totto-function-passing-type

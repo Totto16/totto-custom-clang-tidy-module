@@ -17,6 +17,7 @@ config.has_plugins = @CLANG_PLUGIN_SUPPORT@
 config.llvm_tools_dir = lit_config.substitute("@LLVM_TOOLS_DIR@")
 config.llvm_libs_dir = lit_config.substitute("@LLVM_LIBS_DIR@")
 config.clang_tools_dir = lit_config.substitute("@CURRENT_TOOLS_DIR@")
+config.clang_tidy_bin = "@CLANG_TIDY_EXECUTABLE@"
 
 import lit.llvm
 lit.llvm.initialize(lit_config, config)

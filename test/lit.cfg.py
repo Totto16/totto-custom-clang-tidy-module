@@ -58,11 +58,14 @@ if config.clang_tidy_custom_check:
     config.available_features.add("custom-check")
 python_exec = shlex.quote(config.python_executable)
 config.substitutions.append(("%python", python_exec))
+
+config.substitutions.append(("%clang-tidy", config.clang_tidy_bin))
+
 check_clang_tidy = os.path.join(
     config.test_source_root, "check_clang_tidy.py"
 )
 config.substitutions.append(
-    ("%check_clang_tidy", "%s %s" % (python_exec, check_clang_tidy))
+    ("%check_clang_tidy", "%s %s %s %s" % (python_exec, check_clang_tidy, "-bin-path", config.clang_tidy_bin))
 )
 clang_tidy_diff = os.path.join(
     config.test_source_root, "..", "clang-tidy", "tool", "clang-tidy-diff.py"
@@ -80,6 +83,7 @@ clang_tidy_headers = os.path.join(
     config.test_source_root, "clang-tidy", "checkers", "Inputs", "Headers"
 )
 config.substitutions.append(("%clang_tidy_headers", clang_tidy_headers))
+
 
 # Plugins (loadable modules)
 if config.has_plugins and config.llvm_plugin_ext:

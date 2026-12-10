@@ -39,6 +39,16 @@ llvm_canonicalize_cmake_booleans(
 set(SHLIBDIR "${CMAKE_BINARY_DIR}" CACHE STRING "" FORCE)
 set(LLVM_SHLIB_OUTPUT_INTDIR ${SHLIBDIR})
 
+find_program(CLANG_TIDY_EXECUTABLE
+    NAMES clang-tidy
+    HINTS "${LLVM_TOOLS_BINARY_DIR}"
+    NO_DEFAULT_PATH
+)
+
+if(NOT CLANG_TIDY_EXECUTABLE)
+    message(FATAL_ERROR "Could not find clang-tidy for LLVM ${LLVM_VERSION_MAJOR}")
+endif()
+
 configure_lit_site_cfg(
     ${CMAKE_CURRENT_SOURCE_DIR}/lit.site.cfg.py.in
     ${CMAKE_CURRENT_BINARY_DIR}/lit.site.cfg.py
