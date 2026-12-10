@@ -28,7 +28,7 @@ jobs:
           wget https://apt.llvm.org/llvm.sh
           chmod +x llvm.sh
           sudo ./llvm.sh ${{ matrix.version }}
-          sudo apt-get install libclang-${{ matrix.version }}-dev llvm-${{ matrix.version }}-dev
+          sudo apt-get install libclang-${{ matrix.version }}-dev llvm-${{ matrix.version }}-dev clang-tidy-${{ matrix.version }} -y --no-install-recommends
           echo "CC=clang-${{ matrix.version }}" >> "$GITHUB_ENV"
           echo "CXX=clang++-${{ matrix.version }}" >> "$GITHUB_ENV"
 
