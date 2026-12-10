@@ -53,10 +53,10 @@ jobs:
 
       - name: Prepare artifact
         run: |
-          mkdir -p dist
+          mkdir -p ./dist
 
-          cp TottoTidyModule.so \
-            dist/TottoTidyModule-clang-tidy-${{ matrix.version }}-${{ matrix.arch }}.so
+          cp ./build/TottoTidyModule.so \
+            ./dist/TottoTidyModule-clang-tidy-${{ matrix.version }}-${{ matrix.arch }}.so
 
       - name: Upload plugin
         if: matrix.build_type == 'Release'
