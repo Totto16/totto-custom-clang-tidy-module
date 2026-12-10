@@ -6,8 +6,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "UseFixedWidthTypesVarCheck.h"
-#include "clang/ASTMatchers/ASTMatchFinder.h"
+#include <clang/ASTMatchers/ASTMatchFinder.h>
+
+#include "./UseFixedWidthTypesVarCheck.h"
 
 using namespace clang::ast_matchers;
 

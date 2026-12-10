@@ -9,7 +9,7 @@
 #ifndef LLVM_CLANG_TOOLS_EXTRA_CLANG_TIDY_TOTTO_FUNCTIONPASSINGTYPECHECK_H
 #define LLVM_CLANG_TOOLS_EXTRA_CLANG_TIDY_TOTTO_FUNCTIONPASSINGTYPECHECK_H
 
-#include "../ClangTidyCheck.h"
+#include <clang-tidy/ClangTidyCheck.h>
 
 namespace clang::tidy::totto {
 

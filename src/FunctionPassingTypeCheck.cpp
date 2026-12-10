@@ -6,8 +6,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "FunctionPassingTypeCheck.h"
-#include "clang/ASTMatchers/ASTMatchFinder.h"
+#include <clang/ASTMatchers/ASTMatchFinder.h>
+
+#include "./FunctionPassingTypeCheck.h"
 
 using namespace clang::ast_matchers;
 

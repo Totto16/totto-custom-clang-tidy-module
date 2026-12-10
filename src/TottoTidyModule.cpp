@@ -6,11 +6,12 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "../ClangTidy.h"
-#include "../ClangTidyModule.h"
-#include "ConstCorrectnessCheckC.h"
-#include "FunctionPassingTypeCheck.h"
-#include "UseFixedWidthTypesVarCheck.h"
+#include <clang-tidy/ClangTidyCheck.h>
+#include <clang-tidy/ClangTidyModule.h>
+
+#include "./ConstCorrectnessCheckC.h"
+#include "./FunctionPassingTypeCheck.h"
+#include "./UseFixedWidthTypesVarCheck.h"
 
 namespace clang::tidy {
 namespace totto {

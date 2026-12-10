@@ -9,9 +9,9 @@
 #ifndef LLVM_CLANG_TOOLS_EXTRA_CLANG_TIDY_TOTTO_CONSTCORRECTNESSCHECK_C_H
 #define LLVM_CLANG_TOOLS_EXTRA_CLANG_TIDY_TOTTO_CONSTCORRECTNESSCHECK_C_H
 
-#include "../ClangTidyCheck.h"
-#include "clang/Analysis/Analyses/ExprMutationAnalyzer.h"
-#include "llvm/ADT/DenseSet.h"
+#include <clang-tidy/ClangTidyCheck.h>
+#include <clang/Analysis/Analyses/ExprMutationAnalyzer.h>
+#include <llvm/ADT/DenseSet.h>
 
 namespace clang::tidy::totto {
 

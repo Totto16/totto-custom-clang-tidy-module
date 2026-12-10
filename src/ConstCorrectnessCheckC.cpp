@@ -6,14 +6,16 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "ConstCorrectnessCheckC.h"
-#include "../utils/FixItHintUtils.h"
-#include "../utils/Matchers.h"
-#include "../utils/OptionsUtils.h"
 #include "clang/AST/ASTContext.h"
 #include "clang/ASTMatchers/ASTMatchFinder.h"
 #include "clang/ASTMatchers/ASTMatchers.h"
+#include <clang-tidy/utils/FixItHintUtils.h>
+#include <clang-tidy/utils/Matchers.h>
+#include <clang-tidy/utils/OptionsUtils.h>
+
 #include <cassert>
+
+#include "./ConstCorrectnessCheckC.h"
 
 using namespace clang::ast_matchers;
 
@@ -50,7 +52,7 @@ AST_MATCHER(FunctionDecl, isFunctionTemplateSpecialization) {
 } // namespace
 
 ConstCorrectnessCheckC::ConstCorrectnessCheckC(StringRef Name,
-                                             ClangTidyContext *Context)
+                                               ClangTidyContext *Context)
     : ClangTidyCheck(Name, Context),
       AnalyzePointers(Options.get("AnalyzePointers", true)),
       AnalyzeReferences(Options.get("AnalyzeReferences", true)),
@@ -332,16 +334,16 @@ void ConstCorrectnessCheckC::check(const MatchFinder::MatchResult &Result) {
 }
 
 void ConstCorrectnessCheckC::registerScope(const Stmt *LocalScope,
-                                          ASTContext *Context) {
+                                           ASTContext *Context) {
   auto &Analyzer = ScopesCache[LocalScope];
   if (!Analyzer)
     Analyzer = std::make_unique<ExprMutationAnalyzer>(*LocalScope, *Context);
 }
 
 bool ConstCorrectnessCheckC::isMutated(const VarDecl *Variable,
-                                      const Stmt *Scope,
-                                      const FunctionDecl *Func,
-                                      ASTContext *Context) {
+                                       const Stmt *Scope,
+                                       const FunctionDecl *Func,
+                                       ASTContext *Context) {
   if (const auto *Param = dyn_cast<ParmVarDecl>(Variable)) {
     return FunctionParmMutationAnalyzer::getFunctionParmMutationAnalyzer(
                *Func, *Context, ParamMutationAnalyzerMemoized)
