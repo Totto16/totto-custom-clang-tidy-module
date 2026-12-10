@@ -106,5 +106,5 @@ jobs:
           name: Nightly
           prerelease: true
           make_latest: false
-          files: dist/
+          files: dist/*
           fail_on_unmatched_files: true
